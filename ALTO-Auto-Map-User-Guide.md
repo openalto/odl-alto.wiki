@@ -30,24 +30,24 @@ Content-Type: application/json
 
 {
   "network-map-config": {
-    "resource-id": "igp-bgp-networkmap",
+    "resource-id": "simple-bgp-networkmap",
     "bgp-params": {
       "bgp-rib": [
         {
-          "rib-id": "alto-tcdn-ls",
+          "rib-id": "alto-tcdn-ipv4",
           "bgp-ls": true
         }
       ]
     },
     "first-hop-cluster-algorithm": {
-      "inspect-igp": true,
+      "inspect-igp": false,
       "inspect-internal-link": false
     }
   }
 }
 ```
 
-In the configuration above, you should replace `igp-bgp-networkmap` with your own resource id, and replace `alto-tcdn-ls` with your own BGP-LS protocol instance id (you should have configured one in the [Prepare Stage](#prepare)).
+In the configuration above, you should replace `simple-bgp-networkmap` with your own resource id, and replace `alto-tcdn-ipv4` with your own BGP-LS protocol instance id (you should have configured one in the [Prepare Stage](#prepare)).
 
 Similarly, you can create a new cost map depending on the network map above:
 
@@ -59,7 +59,7 @@ Content-Type: application/json
 {
   "cost-map-config": {
     "resource-id": "igp-bgp-hopcount-costmap",
-    "dependent-network-map": "igp-bgp-networkmap",
+    "dependent-network-map": "simple-bgp-networkmap",
     "bgp-params": {
       "alternative-bgp-rib": [
         {
@@ -102,7 +102,7 @@ Content-Type: application/alto-directory+json
     },
     "igp-bgp-networkmap": {
       "media-type": "application/alto-networkmap+json",
-      "uri": "http://0:0:0:0:0:0:0:1:8181/alto/networkmap/igp-bgp-networkmap"                                             
+      "uri": "http://0:0:0:0:0:0:0:1:8181/alto/networkmap/simple-bgp-networkmap"                                             
     }
   }
 }
@@ -111,7 +111,7 @@ Content-Type: application/alto-directory+json
 You will see that two ALTO information resources have been created. You can use their `uri` to access them now.
 
 ``` http
-GET /alto/networkmap/igp-bgp-networkmap HTTP/1.1
+GET /alto/networkmap/simple-bgp-networkmap HTTP/1.1
 Host: localhost:8181
 Accepts: application/alto-networkmap+json
 
@@ -121,112 +121,39 @@ Content-Type: application/alto-networkmap+json
 {
   "meta": {
     "vtag": {
-      "resource-id": "igp-bgp-networkmap",
-      "tag": "ea6f535e95f64575a6a5c78e85e62a64"
+      "resource-id": "simple-bgp-networkmap",
+      "tag": "b5220086bfad4a6a9d231ae9b3370dcf"
     }
   },
   "network-map": {
-    "PID100:0:0:a0a0a02": {
+    "PID0:0a0a0a01": {
       "ipv4": [
-        "12.12.12.0/30",
-        "26.26.26.0/30",
-        "4.4.4.0/24",
-        "14.14.14.0/30",
-        "45.45.45.0/30",
-        "10.10.10.6/32",
-        "10.10.10.5/32",
-        "10.10.10.4/32",
-        "25.25.25.0/30",
-        "10.10.10.1/32",
-        "5.5.5.0/24",
-        "46.46.46.0/30"
+        "1.1.1.0/24"
       ]
     },
-    "PID100:0:0:a0a0a03": {
+    "PID0:0a0a0a04": {
       "ipv4": [
-        "10.10.10.3/32"
+        "4.4.4.0/24"
       ]
     },
-    "PID100:0:0:a0a0a04": {
+    "PID0:0a0a0a05": {
       "ipv4": [
-        "12.12.12.0/30",
-        "26.26.26.0/30",
-        "4.4.4.0/24",
-        "14.14.14.0/30",
-        "45.45.45.0/30",
-        "10.10.10.6/32",
-        "10.10.10.5/32",
-        "10.10.10.4/32",
-        "25.25.25.0/30",
-        "10.10.10.1/32",
-        "5.5.5.0/24",
-        "46.46.46.0/30"
+        "5.5.5.0/24"
       ]
     },
-    "PID100:0:0:a0a0a07": {
+    "PID0:0a0a0a06": {
       "ipv4": [
-        "10.10.10.7/32"
+        "6.6.6.0/24"
       ]
     },
-    "PID100:0:0:a0a0a08": {
+    "PID0:0a0a0a08": {
       "ipv4": [
-        "81.81.81.0/30",
-        "8.8.8.0/24",
-        "10.10.10.8/32",
-        "11.11.11.0/24",
-        "10.10.10.11/32"
+        "8.8.8.0/24"
       ]
     },
-    "PID100:0:1:a0a0a01": {
+    "PID0:0a0a0a0b": {
       "ipv4": [
-        "10.10.10.1/32"
-      ]
-    },
-    "PID100:0:1:a0a0a02": {
-      "ipv4": [
-        "79.79.79.0/30",
-        "29.29.29.0/30",
-        "81.81.81.0/30",
-        "10.10.10.7/32",
-        "8.8.8.0/24",
-        "10.10.10.8/32",
-        "11.11.11.0/24",
-        "89.89.89.0/30",
-        "39.39.39.0/30",
-        "10.10.10.3/32",
-        "90.90.90.0/30",
-        "40.40.40.0/30",
-        "10.10.10.11/32"
-      ]
-    },
-    "PID100:0:1:a0a0a04": {
-      "ipv4": [
-        "79.79.79.0/30",
-        "4.4.4.0/24",
-        "29.29.29.0/30",
-        "81.81.81.0/30",
-        "10.10.10.7/32",
-        "8.8.8.0/24",
-        "10.10.10.8/32",
-        "11.11.11.0/24",
-        "10.10.10.4/32",
-        "89.89.89.0/30",
-        "39.39.39.0/30",
-        "10.10.10.3/32",
-        "90.90.90.0/30",
-        "40.40.40.0/30",
-        "10.10.10.11/32"
-      ]
-    },
-    "PID100:0:1:a0a0a05": {
-      "ipv4": [
-        "5.5.5.0/24",
-        "10.10.10.5/32"
-      ]
-    },
-    "PID100:0:1:a0a0a06": {
-      "ipv4": [
-        "10.10.10.6/32"
+        "11.11.11.0/24"
       ]
     }
   }
@@ -243,115 +170,47 @@ Content-Type: application/alto-costmap+json
 
 {
   "cost-map": {
-    "PID100:0:0:a0a0a02": {
-      "PID100:0:0:a0a0a03": "2",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "1",
-      "PID100:0:0:a0a0a08": "1",
-      "PID100:0:1:a0a0a01": "1",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "1",
-      "PID100:0:1:a0a0a06": "1"
+    "PID0:0a0a0a01": {
+      "PID0:0a0a0a04": "2",
+      "PID0:0a0a0a05": "0",
+      "PID0:0a0a0a06": "0",
+      "PID0:0a0a0a08": "2",
+      "PID0:0a0a0a0b": "3"
     },
-    "PID100:0:0:a0a0a03": {
-      "PID100:0:0:a0a0a02": "2",
-      "PID100:0:0:a0a0a04": "2",
-      "PID100:0:0:a0a0a07": "3",
-      "PID100:0:0:a0a0a08": "2",
-      "PID100:0:1:a0a0a01": "2",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "3",
-      "PID100:0:1:a0a0a06": "3"
+    "PID0:0a0a0a04": {
+      "PID0:0a0a0a01": "2",
+      "PID0:0a0a0a05": "2",
+      "PID0:0a0a0a06": "2",
+      "PID0:0a0a0a08": "0",
+      "PID0:0a0a0a0b": "2"
     },
-    "PID100:0:0:a0a0a04": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "2",
-      "PID100:0:0:a0a0a07": "1",
-      "PID100:0:0:a0a0a08": "1",
-      "PID100:0:1:a0a0a01": "1",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "1",
-      "PID100:0:1:a0a0a06": "1"
+    "PID0:0a0a0a05": {
+      "PID0:0a0a0a01": "0",
+      "PID0:0a0a0a04": "2",
+      "PID0:0a0a0a06": "0",
+      "PID0:0a0a0a08": "2",
+      "PID0:0a0a0a0b": "3"
     },
-    "PID100:0:0:a0a0a07": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "3",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a08": "2",
-      "PID100:0:1:a0a0a01": "2",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "0",
-      "PID100:0:1:a0a0a06": "0"
+    "PID0:0a0a0a06": {
+      "PID0:0a0a0a01": "0",
+      "PID0:0a0a0a04": "2",
+      "PID0:0a0a0a05": "0",
+      "PID0:0a0a0a08": "2",
+      "PID0:0a0a0a0b": "3"
     },
-    "PID100:0:0:a0a0a08": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "2",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "2",
-      "PID100:0:1:a0a0a01": "1",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "2",
-      "PID100:0:1:a0a0a06": "2"
+    "PID0:0a0a0a08": {
+      "PID0:0a0a0a01": "2",
+      "PID0:0a0a0a04": "0",
+      "PID0:0a0a0a05": "2",
+      "PID0:0a0a0a06": "2",
+      "PID0:0a0a0a0b": "2"
     },
-    "PID100:0:1:a0a0a01": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "2",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "2",
-      "PID100:0:0:a0a0a08": "1",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "2",
-      "PID100:0:1:a0a0a06": "2"
-    },
-    "PID100:0:1:a0a0a02": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "1",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "1",
-      "PID100:0:0:a0a0a08": "1",
-      "PID100:0:1:a0a0a01": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "1",
-      "PID100:0:1:a0a0a06": "1"
-    },
-    "PID100:0:1:a0a0a04": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "1",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "1",
-      "PID100:0:0:a0a0a08": "1",
-      "PID100:0:1:a0a0a01": "1",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a05": "1",
-      "PID100:0:1:a0a0a06": "1"
-    },
-    "PID100:0:1:a0a0a05": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "3",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "0",
-      "PID100:0:0:a0a0a08": "2",
-      "PID100:0:1:a0a0a01": "2",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a06": "0"
-    },
-    "PID100:0:1:a0a0a06": {
-      "PID100:0:0:a0a0a02": "1",
-      "PID100:0:0:a0a0a03": "3",
-      "PID100:0:0:a0a0a04": "1",
-      "PID100:0:0:a0a0a07": "0",
-      "PID100:0:0:a0a0a08": "2",
-      "PID100:0:1:a0a0a01": "2",
-      "PID100:0:1:a0a0a02": "1",
-      "PID100:0:1:a0a0a04": "1",
-      "PID100:0:1:a0a0a05": "0"
+    "PID0:0a0a0a0b": {
+      "PID0:0a0a0a01": "3",
+      "PID0:0a0a0a04": "2",
+      "PID0:0a0a0a05": "3",
+      "PID0:0a0a0a06": "3",
+      "PID0:0a0a0a08": "2"
     }
   },
   "meta": {
@@ -361,13 +220,13 @@ Content-Type: application/alto-costmap+json
     },
     "dependent-vtags": [
       {
-        "resource-id": "igp-bgp-networkmap",
-        "tag": "ea6f535e95f64575a6a5c78e85e62a64"
+        "resource-id": "simple-bgp-networkmap",
+        "tag": "b5220086bfad4a6a9d231ae9b3370dcf"
       }
     ],
     "vtag": {
       "resource-id": "igp-bgp-hopcount-costmap",
-      "tag": "c3e7e89f5b464cc38ae7ef572c0b72f2"
+      "tag": "e22a65b220c3454aa1ac743d31c00746"
     }
   }
 }
@@ -377,12 +236,17 @@ Content-Type: application/alto-costmap+json
 
 Again, this plugin is still on development. The ALTO information resource generated by this plugin is incomplete:
 
-- The `capabilities` field in the IRD is missing;
-- The filtered ALTO maps may have some issues.
+- [] The `capabilities` field in the IRD is missing;
+- [] The filtered ALTO maps may have some issues.
 
 And some ALTO mechanisms are still missing:
 
-- The first-hop network map MUST be generated based on the BGP-LS RIB right now. Therefore, some non-endpoint CIDRs will be included in the generated network map. We are working on generating a cleanup network map based on the BGP RIB.
-- The cost map may not be updated correctly when the network map changes.
+- [x] The first-hop network map MUST be generated based on the BGP-LS RIB right now. Therefore, some non-endpoint CIDRs will be included in the generated network map. We are working on generating a cleanup network map based on the BGP RIB.
+- [] The cost map may not be updated correctly when the network map changes.
+
+Also, we are also considering some practical concerns, which will be added in the future updates:
+
+- [] access control (*e.g.*, authentication)
+- [] more HTTP headers and status codes (*e.g.*, HTTP 304 Not Modified)
 
 We will release the new patches to complete the missing features. If you have any other questions, please feel free to let us know.
