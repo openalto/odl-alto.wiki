@@ -1,5 +1,6 @@
 ## Background Knowledge
 
+- Application-Layer Traffic Optimization Problem: <https://tools.ietf.org/html/rfc5693>
 - Link-state Routing Protocol: <https://cseweb.ucsd.edu/classes/fa10/cse123/lectures/123-fa10-l12.pdf>
 - LDAP: <https://www.wikiwand.com/en/Lightweight_Directory_Access_Protocol>
 
